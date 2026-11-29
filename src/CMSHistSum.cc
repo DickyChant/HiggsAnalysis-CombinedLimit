@@ -196,7 +196,10 @@ CMSHistSum::CMSHistSum(
       external_morphs_("external_morphs", this, other.external_morphs_),
       external_morph_indices_(other.external_morph_indices_)
 {
-      initialize();
+  // Do not initialize() here: it caches raw pointers to the parameters, and
+  // RooFit (RooWorkspace::import, cloneTree) redirects a copy to its own
+  // parameters only after constructing it. The first updateCache() initializes
+  // the copy from its final servers, as for an object read from a file.
 }
 
 void CMSHistSum::initialize() const {

@@ -213,6 +213,12 @@ COMBINE_ADD_TEST(histpdf_variable_binning
   FIXTURES_REQUIRED histpdf_variable_binning
 )
 
+# A copied CMSHistSum (RooWorkspace::import, RooWorkspace::Clone) must read the
+# parameters it is redirected to, as one read from a file does
+COMBINE_ADD_TEST(cmshistsum_copy
+  COMMAND python3 ${CMAKE_CURRENT_SOURCE_DIR}/cmshistsum_copy.py
+)
+
 # text2workspace.py must reject a datacard whose observation does not match the
 # yield of the data histogram, also when that histogram is empty (issue #312)
 COMBINE_ADD_TEST(observed_norm_check
